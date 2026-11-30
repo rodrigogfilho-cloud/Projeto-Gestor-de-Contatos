@@ -122,7 +122,7 @@ class LoginUsuarioView(ft.View):
               self.campo_login.value = ""
               self.campo_senha.value = ""
               self.pagina.session.store.set("usuario_logado",resultado)
-              await self.pagina.push_route("/contatos")
+              await self.pagina.push_route("/inicial")
 
         else:
             self.campo_login.value = ""
