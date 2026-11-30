@@ -24,7 +24,7 @@ def main(pagina:ft.Page):
     pagina.on_route_change = roteamento
     roteamento()
 
-    pagina.navigate("/login")
+    pagina.navigate("/cadastro")
 
 
 ft.run(main)
