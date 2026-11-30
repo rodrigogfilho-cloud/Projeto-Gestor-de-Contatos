@@ -12,7 +12,7 @@ class Conexao:
                                               port='3306',
                                               user='root',
                                               password='root',
-                                              database='godoy_financas')
+                                              database='godoy_contatos')
             cursor = conexao.cursor(dictionary=True)
         
 
