@@ -24,14 +24,14 @@ class LoginUsuarioView(ft.View):
 
         # CAMPOS
 
-        campo_login = ft.TextField(
+        self.campo_login = ft.TextField(
             label='Usuário | LOGIN',
             value='',
             bgcolor="transparent", 
             color="#000000",
         )
 
-        campo_senha = ft.TextField(
+        self.campo_senha = ft.TextField(
                     label='SENHA',
                     value='',
                     bgcolor="transparent", 
@@ -52,7 +52,8 @@ class LoginUsuarioView(ft.View):
                                                 color="#ffffff"),
                                                 bgcolor="#383838",
                                                 height=40,
-                                                width=180)
+                                                width=180,
+                                                on_click=self.entrar)
                                                 
 
         
@@ -62,6 +63,7 @@ class LoginUsuarioView(ft.View):
                                    elevation=0,
                                     color="#000000",
                                     height=40,
+                                    on_click=self.ir_para_cadastro
                                     
                                     
                                  
@@ -73,8 +75,8 @@ class LoginUsuarioView(ft.View):
                                 alignment="center")
 
         coluna_geral = ft.Column(controls=[logo, 
-                                           campo_login,
-                                           campo_senha,
+                                           self.campo_login,
+                                           self.campo_senha,
                                            botao_login,
                                            linha_cadastro],
                                            horizontal_alignment="center",
@@ -92,9 +94,43 @@ class LoginUsuarioView(ft.View):
                                         blur_style=ft.BlurStyle.OUTER,
                                       
                                       ))
+
+    
     
 
         self.controls = [
             container_login
         ]
-        
+
+        # DEF´S
+
+    async def entrar (self):
+        usuario = self.campo_login.value
+        senha = self.campo_senha.value
+                            
+        if usuario == "" or senha == "":
+            self.pagina.show_dialog(ft.SnackBar(content=ft.Text(value="É necessário preencher os campos",
+            color="#FFFFFF",
+            weight="BOLD", 
+            text_align="center"),bgcolor="#fce51c",
+                ))
+            return
+
+        resultado = Usuario().verificar(usuario,senha)
+
+        if resultado:
+              self.campo_login.value = ""
+              self.campo_senha.value = ""
+              self.pagina.session.store.set("usuario_logado",resultado)
+              await self.pagina.push_route("/contatos")
+
+        else:
+            self.campo_login.value = ""
+            self.campo_senha.value = ""
+            self.pagina.show_dialog(ft.SnackBar(content=ft.Text(value="LOGIN OU SENHA INCORRETO",
+                                  color="#FFFFFF",
+                                  weight="BOLD", 
+                                  text_align="center"),bgcolor="#d41e1e",
+                                      ))
+    async def ir_para_cadastro (self):
+            await self.pagina.push_route("/cadastro")
