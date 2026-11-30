@@ -5,8 +5,6 @@ class Principal(ft.View):
         super().__init__()
         
         
-     
-
         self.route = "/inicial"
         self.bgcolor = "#cac8c8"
         self.vertical_alignment="center"
