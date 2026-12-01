@@ -150,23 +150,50 @@ class Contatos(ft.View):
         contatos = Contato().recuperar_lista(self.id_usuario)
         for contato in contatos:
             nome_contato = contato.get("nome_contato")
+            id_contato = contato.get("id_contato")
+            eh_favorito = contato.get("favorito") # Retorna 1/True ou 0/False do banco
+
             texto = ft.Text(value=nome_contato)
-            id_contato = contato.get('id_contato')
-            botao_delete = ft.FloatingActionButton(icon=ft.Icons.DELETE_OUTLINE,
-                                                            bgcolor="#6DB3EC",
-                                                            hover_color="#2265B3",
-                                                            width=50,
-                                                            height=50,
-                                                            on_click=lambda e, id_cont=id_contato: self.excluir(id_cont), key=id_contato, # o key é uma variavel para o pegar o id do contato, para quando eu for excluir, excluir o contato que desejo excluir
-                                                            )
-            linha = ft.Row(controls=[texto,botao_delete],
-                           alignment="CENTER",
-                         )
+
+            # Define o ícone e a cor com base no status do banco
+            icone_fav = ft.Icons.FAVORITE if eh_favorito else ft.Icons.FAVORITE_BORDER
+            cor_fav = "#E53935" if eh_favorito else "#4FAD38"
+
+            botao_delete = ft.FloatingActionButton(
+                icon=ft.Icons.DELETE_OUTLINE,
+                bgcolor="#6DB3EC",
+                hover_color="#2265B3",
+                width=50,
+                height=50,
+                on_click=lambda e, id_cont=id_contato: self.excluir(id_cont),
+                key=id_contato,
+            )
+
+            botao_favorito = ft.FloatingActionButton(
+                icon=icone_fav,
+                 bgcolor=cor_fav,
+                hover_color="#0C700C",
+                    width=50,
+                     height=50,
+                 on_click=lambda e, id_cont=id_contato: self.favoritar(id_cont),
+            )
+
+            linha = ft.Row(
+                controls=[botao_favorito, texto, botao_delete],
+                alignment="CENTER",
+            )
             self.lista_de_contatos.append(linha)
 
         self.pagina.update()
+
+    def favoritar(self, id_contato):
+        Contato().alternar_favorito(id_contato=id_contato)
+        self.lista_de_contatos.clear()
+        self.atualizar_lista_contatos()
         
     def excluir(self,excluir): # O parâmetro excluir serve para receber o identificador (ID) da categoria que você deseja apagar.
         Contato().excluir(id_contato=excluir) #Excluo o contato
         self.lista_de_contatos.clear() # Limpo lista
         self.atualizar_lista_contatos() # E chamo/atualizo a lista para chamar ela sem a categoria que eu removi
+
+   

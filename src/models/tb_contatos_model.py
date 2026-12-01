@@ -53,7 +53,7 @@ class Contato:
             return False
 
     @staticmethod
-    def recuperar_lista (id_usuario:int) -> list:
+    def recuperar_lista(id_usuario: int) -> list:
         conexao, cursor = Conexao().conectar()
         
         if conexao == None:
@@ -61,17 +61,38 @@ class Contato:
             return None
                 
         cursor.execute("""
-                        select nome_contato, id_contato, telefone, email, morada from tb_contatos
+                        select nome_contato, id_contato, telefone, email, morada, favorito 
+                        from tb_contatos
                         where id_usuario = %s;
-        
-                        """,
-                    [id_usuario])
+                       """,
+                       [id_usuario])
             
         resultado = cursor.fetchall() #fetchall : retorna mais de um valor
-                    
         conexao.close()
         
         return resultado
+
+    @staticmethod
+    def alternar_favorito(id_contato: int) -> bool:
+        conexao, cursor = Conexao().conectar()
+
+        if conexao == None:
+            print("Erro ao tentar conectar!")
+            return False
+        try:                
+            cursor.execute("""
+                        update tb_contatos 
+                        set favorito = not favorito
+                        where id_contato = %s;
+                        """,
+                        [id_contato])
+                
+            conexao.commit()
+            conexao.close()
+            return True
+        except Exception as e:
+            print(f'ERRO AO FAVORITAR: {e}')
+            return False
 
     @staticmethod
     def excluir (id_contato:int) -> bool:
@@ -98,4 +119,5 @@ class Contato:
         except Exception as e:
             print(f'ERRO AO INSERIR: {e}')
             return False
-   
+
+    
