@@ -17,3 +17,49 @@ class TodosOsContatos(ft.View):
         self.horizontal_alignment="center"
 
         self.lista_de_contatos = []
+
+        coluna_lista = ft.Column(controls=(self.lista_de_contatos),
+                                        height=700,
+                                        horizontal_alignment="center",
+                                        alignment="center",
+                                        scroll=ft.ScrollMode.ADAPTIVE)
+
+        container = ft.Container(content=coluna_lista,
+                                 bgcolor="#e7e6e6",
+                                height= 800,
+                                width=1000,
+                                padding=30,
+                                border_radius=50,
+                                shadow=ft.BoxShadow(
+                                 blur_radius=15,
+                                 blur_style=ft.BlurStyle.OUTER,))
+
+        self.atualizar_lista_contatos()
+
+        self.controls = [container]
+
+
+   
+    def atualizar_lista_contatos(self):
+            contatos = Contato().recuperar_lista(self.id_usuario)
+            for contato in contatos:
+                nome_contato = contato.get("nome_contato")
+                texto1 = ft.Text(value=nome_contato)
+                telefone = contato.get("telefone")
+                texto2 = ft.Text(value=telefone)
+                email = contato.get("email")
+                texto3 = ft.Text(value=email)
+                morada = contato.get("morada")
+                texto4 = ft.Text(value=morada)
+                
+                
+                linha = ft.Row(controls=[texto1,
+                                         texto2,
+                                         texto3,
+                                         texto4,],
+                                         margin=10,
+                               alignment="CENTER",
+                             )
+                self.lista_de_contatos.append(linha)
+    
+            self.pagina.update()
