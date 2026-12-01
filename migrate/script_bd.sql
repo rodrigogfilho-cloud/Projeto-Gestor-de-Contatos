@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS tb_contatos (
  id_contato INT NOT NULL auto_increment,
  id_usuario INT NOT NULL,
  nome_contato VARCHAR(255),
- telefone VARCHAR(15),
+ telefone VARCHAR(16),
  email VARCHAR(255),
  morada VARCHAR(255),
  
@@ -21,4 +21,3 @@ CREATE TABLE IF NOT EXISTS tb_contatos (
  PRIMARY KEY (id_contato,id_usuario),
  FOREIGN KEY (id_usuario) REFERENCES tb_usuarios (id_usuario)
 );
-
