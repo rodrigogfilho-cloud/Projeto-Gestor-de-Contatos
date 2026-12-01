@@ -151,13 +151,13 @@ class Contatos(ft.View):
         for contato in contatos:
             nome_contato = contato.get("nome_contato")
             id_contato = contato.get("id_contato")
-            eh_favorito = contato.get("favorito") # Retorna 1/True ou 0/False do banco
+            eh_favorito = contato.get("favorito") # Retorna 1(True) ou 0(False) do banco de dados
 
             texto = ft.Text(value=nome_contato)
 
             # Define o ícone e a cor com base no status do banco
-            icone_fav = ft.Icons.FAVORITE if eh_favorito else ft.Icons.FAVORITE_BORDER
-            cor_fav = "#E53935" if eh_favorito else "#4FAD38"
+            icone_fav = ft.Icons.FAVORITE_BORDER if eh_favorito else ft.Icons.FAVORITE_BORDER
+            cor_fav = "#2B6306" if eh_favorito else "#4FAD38"
 
             botao_delete = ft.FloatingActionButton(
                 icon=ft.Icons.DELETE_OUTLINE,
