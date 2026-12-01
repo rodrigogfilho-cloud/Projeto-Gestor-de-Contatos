@@ -48,19 +48,35 @@ class TodosOsContatos(ft.View):
 
         self.controls = [container]
 
-
+    
    
     def atualizar_lista_contatos(self):
             contatos = Contato().recuperar_lista(self.id_usuario)
             for contato in contatos:
                 nome_contato = contato.get("nome_contato")
-                texto1 = ft.Text(value=nome_contato)
+                texto1 = ft.Text(value=nome_contato,
+                                 color="#000000",
+                                 weight="BOLD",
+                                 size=15)
                 telefone = contato.get("telefone")
-                texto2 = ft.Text(value=telefone)
+                texto2 = ft.Text(value=telefone,
+                                 color="#000000",
+                                 weight="BOLD",
+                                 size=15)
                 email = contato.get("email")
-                texto3 = ft.Text(value=email)
+                texto3 = ft.Text(value=email,
+                                 color="#000000",
+                                 weight="BOLD",
+                                 size=15)
                 morada = contato.get("morada")
-                texto4 = ft.Text(value=morada)
+                texto4 = ft.Text(value=morada,
+                                 color="#000000",
+                                 weight="BOLD",
+                                 size=15)
+                texto5 = ft.Text(value="------------------------------------------------------------------------------------------------------------------------------------------------------------",
+                                 color="#000000",
+                                weight="BOLD",
+                                 )
                 
                 
                 linha = ft.Row(controls=[texto1,
@@ -70,6 +86,9 @@ class TodosOsContatos(ft.View):
                                          margin=10,
                                alignment="CENTER",
                              )
-                self.lista_de_contatos.append(linha)
+
+                coluna = ft.Column (controls=[linha, texto5],
+                                    alignment="center")
+                self.lista_de_contatos.append(coluna)
     
             self.pagina.update()
