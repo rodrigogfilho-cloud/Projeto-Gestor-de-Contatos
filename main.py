@@ -19,8 +19,6 @@ def main(pagina:ft.Page):
         elif item_clicado == 2:
             pagina.navigate('/todos_contatos') # <--- Criar Views com o route com esse nome (view para tela  que mostra os contatos)  
         elif item_clicado == 3:
-            pagina.navigate('/favoritos') # <--- Criar Views com o route com esse nome (view para ver os contatos favoritos)
-        elif item_clicado == 4:
             pagina.navigate('/login')
 
     barra_navegacao = ft.NavigationBar(destinations=[ ft.NavigationBarDestination(icon=ft.Icons.HOME_OUTLINED, 
@@ -29,8 +27,6 @@ def main(pagina:ft.Page):
                                                 label="ADICIONAR CONTATOS"),
             ft.NavigationBarDestination(icon=ft.Icons.GROUP_OUTLINED,
                                                 label="TODOS OS CONTATOS"),
-            ft.NavigationBarDestination(icon=ft.Icons.FAVORITE_BORDER, 
-                                                label="CONTATOS FAVORITADOS"),
             ft.NavigationBarDestination(icon=ft.Icons.EXIT_TO_APP, 
                                                 label="SAIR",
                                                 ),
