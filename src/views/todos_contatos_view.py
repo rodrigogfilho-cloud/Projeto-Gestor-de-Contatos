@@ -9,6 +9,12 @@ class TodosOsContatos(ft.View):
 
         dados_usuario = pagina.session.store.get("usuario_logado")  
         self.id_usuario = dados_usuario.get("id_usuario") # Serve para o id do usuario ser salvo, deixando sem a necessidade de o usuario preencher um campo com o id dele
+
+        # IMG
+
+        img = ft.Image(src="./src/img/img-todos-contatos.png",
+                       height=200,
+                       width=200)
         
         
         self.route = "/todos_contatos"
@@ -21,10 +27,14 @@ class TodosOsContatos(ft.View):
         coluna_lista = ft.Column(controls=(self.lista_de_contatos),
                                         height=700,
                                         horizontal_alignment="center",
-                                        alignment="center",
+                                       
                                         scroll=ft.ScrollMode.ADAPTIVE)
+        coluna_geral = ft.Column(controls=[img,
+                                           coluna_lista],
+                                           horizontal_alignment="center",
+                                            )
 
-        container = ft.Container(content=coluna_lista,
+        container = ft.Container(content=coluna_geral,
                                  bgcolor="#e7e6e6",
                                 height= 800,
                                 width=1000,
