@@ -97,7 +97,7 @@ class Contatos(ft.View):
                                         ft.Container(content=coluna_lista_contatos,
                                        bgcolor="#e7e6e6",
                                        height= 800,
-                                       width=500,
+                                       width=550,
                                        padding=30,
                                        border_radius=50,
                                        shadow=ft.BoxShadow(
