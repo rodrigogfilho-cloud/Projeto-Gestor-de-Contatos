@@ -15,6 +15,7 @@ CREATE TABLE IF NOT EXISTS tb_contatos (
  telefone VARCHAR(16),
  email VARCHAR(255),
  morada VARCHAR(255),
+ favorito BOOLEAN DEFAULT FALSE,
  
  
 
