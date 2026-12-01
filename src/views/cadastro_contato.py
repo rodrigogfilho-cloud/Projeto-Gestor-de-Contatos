@@ -110,7 +110,7 @@ class Contatos(ft.View):
 
         # CONTAINER
 
-        
+        self.atualizar_lista_contatos()
 
         self.controls = (linha_final)
 
@@ -132,14 +132,16 @@ class Contatos(ft.View):
 
     
 
-        if Contato().adicionar(nome_contato, telefone, email, endereco, self.id_usuario):
+        if Contato().adicionar(self.id_usuario, nome_contato, telefone, email, endereco):
             self.pagina.show_dialog(ft.SnackBar(content=ft.Text(value="Contato adicionado ✔",
                                                                         color="#FFFFFF",
                                                                         weight="BOLD", 
                                                                         text_align="center"),bgcolor="#158000",
-                                                                            ))
+
+                                                                           ))
+            
             self.pagina.update()
-            self.lista_de_contatos.clear()
+            self.lista_de_contatos.clear() 
 
         self.atualizar_lista_contatos()
 
@@ -155,17 +157,16 @@ class Contatos(ft.View):
                                                             hover_color="#2265B3",
                                                             width=50,
                                                             height=50,
-                                                            on_click=lambda e, id_cat=id_contato: self.excluir_categoria(id_cat), key=id_contato,
-                                                             tooltip="Excluir contato" # o key é uma variavel para o pegar o id do contato, para quando eu for excluir, excluir o contato que desejo excluir
+                                                            on_click=lambda e, id_cont=id_contato: self.excluir(id_cont), key=id_contato, # o key é uma variavel para o pegar o id do contato, para quando eu for excluir, excluir o contato que desejo excluir
                                                             )
             linha = ft.Row(controls=[texto,botao_delete],
                            alignment="CENTER",
                          )
-            
-            
             self.lista_de_contatos.append(linha)
 
-                                                                                                          
-       
-
+        self.pagina.update()
         
+    def excluir(self,excluir): # O parâmetro excluir serve para receber o identificador (ID) da categoria que você deseja apagar.
+        Contato().excluir(id_contato=excluir) #Excluo o contato
+        self.lista_de_contatos.clear() # Limpo lista
+        self.atualizar_lista_contatos() # E chamo/atualizo a lista para chamar ela sem a categoria que eu removi
