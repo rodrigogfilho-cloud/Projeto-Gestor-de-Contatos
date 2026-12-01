@@ -3,6 +3,7 @@ from src.views.cadastro_usuario_view import CadastroUsuarioView
 from src.views.login_usuario_view import LoginUsuarioView
 from src.views.tela_inicial import Inicio
 from src.views.cadastro_contato import Contatos
+from src.views.todos_contatos_view import TodosOsContatos
 
 def main(pagina:ft.Page):
 
@@ -23,7 +24,7 @@ def main(pagina:ft.Page):
                                         label="INICIO"),
             ft.NavigationBarDestination(icon=ft.Icons.PERSON_ADD_ALT_OUTLINED, 
                                                 label="ADICIONAR CONTATOS"),
-            ft.NavigationBarDestination(icon=ft.Icons.GROUP,
+            ft.NavigationBarDestination(icon=ft.Icons.GROUP_OUTLINED,
                                                 label="TODOS OS CONTATOS"),
             ft.NavigationBarDestination(icon=ft.Icons.FAVORITE_BORDER, 
                                                 label="CONTATOS FAVORITADOS"),
@@ -54,7 +55,11 @@ def main(pagina:ft.Page):
         elif pagina.route == "/contatos":
             tela_adicionar_contato = Contatos(pagina)
             pagina.views.append(tela_adicionar_contato)
-            tela_adicionar_contato.navigation_bar = barra_navegacao     
+            tela_adicionar_contato.navigation_bar = barra_navegacao 
+        elif pagina.route == "/todos_contatos":
+            tela_contatos = TodosOsContatos(pagina)
+            pagina.views.append(tela_contatos)
+            tela_contatos.navigation_bar = barra_navegacao    
         
         
 
