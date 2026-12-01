@@ -2,6 +2,7 @@ import flet as ft
 from src.views.cadastro_usuario_view import CadastroUsuarioView
 from src.views.login_usuario_view import LoginUsuarioView
 from src.views.tela_inicial import Inicio
+from src.views.cadastro_contato import Contatos
 
 def main(pagina:ft.Page):
 
@@ -46,6 +47,10 @@ def main(pagina:ft.Page):
             tela_inicial = Inicio(pagina)
             pagina.views.append(tela_inicial)
             tela_inicial.navigation_bar = barra_navegacao
+        elif pagina.route == "/contatos":
+            tela_adicionar_contato = Contatos(pagina)
+            pagina.views.append(tela_adicionar_contato)
+            tela_adicionar_contato.navigation_bar = barra_navegacao     
         
         
 

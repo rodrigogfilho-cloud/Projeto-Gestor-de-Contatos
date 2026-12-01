@@ -51,4 +51,25 @@ class Contato:
         except Exception as e:
             print(f'ERRO AO INSERIR: {e}')
             return False
+
+    @staticmethod
+    def recuperar_lista (id_usuario:int):
+        conexao, cursor = Conexao().conectar()
+        
+        if conexao == None:
+            print("Erro ao tentar conectar!")
+            return None
+                
+        cursor.execute("""
+                        select nome_contato, id_contato from tb_contatos
+                        where id_usuario = %s;
+        
+                        """,
+                    [id_usuario])
+            
+        resultado = cursor.fetchall() #fetchall : retorna mais de um valor
+                    
+        conexao.close()
+        
+        return resultado
    
