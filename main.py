@@ -16,13 +16,13 @@ def main(pagina:ft.Page):
         elif item_clicado == 3:
             pagina.navigate('/login')
 
-        barra_navegacao = ft.NavigationBar(destinations=[ ft.NavigationBarDestination(icon=ft.Icons., 
+    barra_navegacao = ft.NavigationBar(destinations=[ ft.NavigationBarDestination(icon=ft.Icons.HOME_OUTLINED, 
                                         label="INICIO"),
-            ft.NavigationBarDestination(icon=ft.Icons., 
+            ft.NavigationBarDestination(icon=ft.Icons.PERSON_ADD_ALT_OUTLINED, 
                                                 label="ADICIONAR CONTATOS"),
-            ft.NavigationBarDestination(icon=ft.Icons., 
+            ft.NavigationBarDestination(icon=ft.Icons.FAVORITE_BORDER, 
                                                 label="CONTATOS FAVORITADOS"),
-            ft.NavigationBarDestination(icon=ft.Icons., 
+            ft.NavigationBarDestination(icon=ft.Icons.EXIT_TO_APP, 
                                                 label="SAIR",
                                                 ),
                                                 
@@ -45,6 +45,7 @@ def main(pagina:ft.Page):
         elif pagina.route == "/inicial":
             tela_inicial = Inicio(pagina)
             pagina.views.append(tela_inicial)
+            tela_inicial.navigation_bar = barra_navegacao
         
         
 
