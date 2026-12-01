@@ -61,7 +61,7 @@ class Contato:
             return None
                 
         cursor.execute("""
-                        select nome_contato, id_contato from tb_contatos
+                        select nome_contato, id_contato, telefone, email, morada from tb_contatos
                         where id_usuario = %s;
         
                         """,
