@@ -5,7 +5,10 @@ from src.views.tela_inicial import Inicio
 from src.views.cadastro_contato import Contatos
 from src.views.todos_contatos_view import TodosOsContatos
 
+
+
 def main(pagina:ft.Page):
+    
 
     def navegacao(componente = None):
         item_clicado = componente.control.selected_index
@@ -67,6 +70,8 @@ def main(pagina:ft.Page):
     
     pagina.on_route_change = roteamento
     roteamento()
+
+    
 
     pagina.navigate("/login")
 
