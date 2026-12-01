@@ -61,7 +61,7 @@ class LoginUsuarioView(ft.View):
         botao_para_cadastrar = ft.Button(content=ft.Text("Cadastre-se",weight="BOLD"),
                                    bgcolor="transparent", 
                                    elevation=0,
-                                    color="#000000",
+                                    color="#125DE7",
                                     height=40,
                                     on_click=self.ir_para_cadastro
                                     

@@ -60,7 +60,7 @@ class CadastroUsuarioView(ft.View):
         botao_para_login = ft.Button(content=ft.Text("Login",weight="BOLD"),
                                            bgcolor="transparent", 
                                            elevation=0,
-                                            color="#000000",
+                                            color="#125DE7",
                                             height=40,
                                             on_click=self.ir_para_login
                                             
