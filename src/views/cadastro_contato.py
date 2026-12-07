@@ -151,7 +151,7 @@ class Contatos(ft.View):
         for contato in contatos:
             nome_contato = contato.get("nome_contato")
             id_contato = contato.get("id_contato")
-            
+           
 
             texto = ft.Text(value=nome_contato)
 
@@ -173,7 +173,7 @@ class Contatos(ft.View):
                 hover_color="#0C700C",
                     width=50,
                      height=50,
-                 on_click=lambda e, id_cont=id_contato: self.favoritar(id_cont),
+                 on_click=lambda e,id_cont=id_contato: self.favoritar(id_cont),
             )
 
             linha = ft.Row(
