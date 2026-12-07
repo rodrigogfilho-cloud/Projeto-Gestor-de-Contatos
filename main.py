@@ -29,13 +29,10 @@ def main(pagina:ft.Page):
                                                 label="TODOS OS CONTATOS"),
             ft.NavigationBarDestination(icon=ft.Icons.EXIT_TO_APP, 
                                                 label="SAIR",
-                                                ),
+                                                ),],
                                                 
-                                                ],on_change=navegacao,
-                                                bgcolor= "#ffffff",
-                                            
-       
-    )
+                                                on_change=navegacao,
+                                                bgcolor= "#ffffff",)
 
     def roteamento(e= None): 
         pagina.views.clear()
