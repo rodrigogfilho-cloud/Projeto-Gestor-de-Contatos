@@ -155,9 +155,7 @@ class Contatos(ft.View):
 
             texto = ft.Text(value=nome_contato)
 
-            # Define o ícone e a cor com base no status do banco
-            icone_fav = ft.Icons.FAVORITE_BORDER if eh_favorito else ft.Icons.FAVORITE_BORDER
-            cor_fav = "#2B6306" if eh_favorito else "#4FAD38"
+            
 
             botao_delete = ft.FloatingActionButton(
                 icon=ft.Icons.DELETE_OUTLINE,
@@ -169,9 +167,9 @@ class Contatos(ft.View):
                 key=id_contato,
             )
 
-            botao_favorito = ft.FloatingActionButton(
-                icon=icone_fav,
-                 bgcolor=cor_fav,
+            botao_favorito = ft.IconButton(
+                icon=ft.Icons.FAVORITE,
+                 bgcolor="#49b609",
                 hover_color="#0C700C",
                     width=50,
                      height=50,
