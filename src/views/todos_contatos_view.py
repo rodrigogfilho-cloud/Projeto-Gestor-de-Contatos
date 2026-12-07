@@ -37,7 +37,7 @@ class TodosOsContatos(ft.View):
         container = ft.Container(content=coluna_geral,
                                  bgcolor="#e7e6e6",
                                 height= 800,
-                                width=1000,
+                                width=1100,
                                 padding=30,
                                 border_radius=50,
                                 shadow=ft.BoxShadow(
@@ -73,7 +73,7 @@ class TodosOsContatos(ft.View):
                                  color="#000000",
                                  weight="BOLD",
                                  size=15)
-                texto5 = ft.Text(value="------------------------------------------------------------------------------------------------------------------------------------------------------------",
+                texto5 = ft.Text(value="--------------------------------------------------------------------------------------------------------------------------------------------------------------------------",
                                  color="#000000",
                                 weight="BOLD",
                                  )
