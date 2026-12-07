@@ -35,6 +35,8 @@ class CadastroUsuarioView(ft.View):
                             value='',
                             bgcolor="transparent", 
                             color="#000000",
+                            password=True,
+                            can_reveal_password=True
                         )
         
                 # TEXTOS

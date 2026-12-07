@@ -176,6 +176,8 @@ class Contatos(ft.View):
                  on_click=lambda e,id_cont=id_contato: self.favoritar(id_cont),
             )   # lambda serve para criar uma funçao que só sera executada quando o botão for clicado, isso permite que o id_contato vá para a função de favoritar e ocorrer a alteração no banco de dados
 
+          
+
             linha = ft.Row(
                 controls=[botao_favorito, texto, botao_delete],
                 alignment="CENTER",
@@ -188,6 +190,7 @@ class Contatos(ft.View):
         Contato().alternar_favorito(id_contato=id_contato)
         self.lista_de_contatos.clear()
         self.atualizar_lista_contatos()
+
         
     def excluir(self,excluir): # O parâmetro excluir serve para receber o identificador (ID) da categoria que você deseja apagar.
         Contato().excluir(id_contato=excluir) #Excluo o contato
