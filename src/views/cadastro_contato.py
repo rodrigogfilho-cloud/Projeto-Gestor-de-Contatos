@@ -151,7 +151,7 @@ class Contatos(ft.View):
         for contato in contatos:
             nome_contato = contato.get("nome_contato")
             id_contato = contato.get("id_contato")
-            eh_favorito = contato.get("favorito") # Retorna 1(True) ou 0(False) do banco de dados
+            
 
             texto = ft.Text(value=nome_contato)
 
