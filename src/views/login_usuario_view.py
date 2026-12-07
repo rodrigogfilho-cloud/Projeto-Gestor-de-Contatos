@@ -25,14 +25,14 @@ class LoginUsuarioView(ft.View):
         # CAMPOS
 
         self.campo_login = ft.TextField(
-            label='Usuário | LOGIN',
+            label='Usuário | Login',
             value='',
             bgcolor="transparent", 
             color="#000000",
         )
 
         self.campo_senha = ft.TextField(
-                    label='SENHA',
+                    label='Senha',
                     value='',
                     bgcolor="transparent", 
                     color="#000000",
