@@ -151,6 +151,7 @@ class Contatos(ft.View):
         for contato in contatos:
             nome_contato = contato.get("nome_contato")
             id_contato = contato.get("id_contato")
+            favoritado = contato.get("favorito")
            
 
             texto = ft.Text(value=nome_contato)
@@ -169,14 +170,17 @@ class Contatos(ft.View):
 
             botao_favorito = ft.FloatingActionButton(
                 icon=ft.Icons.FAVORITE,
-                 bgcolor="#49b609",
+                 bgcolor="#e23131",
                 hover_color="#0C700C",
                     width=50,
                      height=50,
                  on_click=lambda e,id_cont=id_contato: self.favoritar(id_cont),
             )   # lambda serve para criar uma funçao que só sera executada quando o botão for clicado, isso permite que o id_contato vá para a função de favoritar e ocorrer a alteração no banco de dados
 
-          
+            if favoritado == 1:
+                botao_favorito.bgcolor = "#49b609"
+                botao_favorito.hover_color = "#da6666"
+
 
             linha = ft.Row(
                 controls=[botao_favorito, texto, botao_delete],
