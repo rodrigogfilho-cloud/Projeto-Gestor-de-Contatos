@@ -31,7 +31,7 @@ A aplicação oferece uma experiência completa de gerenciamento de contatos vin
 
 ## 4. Estrutura dos Arquivos
 
-git clone https://github.com/rodrigogfilho-cloud/PROJETO-GESTOR-DE-CONTATOS.git
+git clone https://github.com/rodrigogfilho-cloud/Projeto-Gestor-De-Contatos.git
 
 ---
 
