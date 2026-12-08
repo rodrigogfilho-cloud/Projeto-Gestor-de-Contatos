@@ -17,7 +17,7 @@ def main(pagina:ft.Page):
         elif item_clicado == 1:
             pagina.navigate('/contatos') # <--- Criar Views com o route com esse nome (view para tela de cadastrar/excluir contatos) CRIADO ✔✔✔
         elif item_clicado == 2:
-            pagina.navigate('/todos_contatos') # <--- Criar Views com o route com esse nome (view para tela  que mostra os contatos)  
+            pagina.navigate('/todos_contatos') # <--- Criar Views com o route com esse nome (view para tela  que mostra os contatos)  CRIADO ✔✔✔
         elif item_clicado == 3:
             pagina.navigate('/login')
 
